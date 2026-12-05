@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, MessageCircle, MapPin } from "lucide-react";
-import { festaAtivo, reveillonAtivo } from "../lib/natal";
+import { anoNovo, festaAtivo, reveillonAtivo } from "../lib/natal";
 import { guirlanda } from "./NatalDecor";
-import logoLotus from "../assets/logo-lotus.webp";
+import { LogoComToca } from "./LogoComToca";
 import {
   CLINIC_ADDRESS,
   INSTAGRAM_HANDLE,
@@ -24,7 +24,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3 md:px-6">
         <div>
           <div className="flex items-center gap-3">
-            <img src={logoLotus} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl" />
+            <LogoComToca />
             <span className="font-serif text-lg text-foreground">
               Carleane Pantoja
             </span>
@@ -109,7 +109,7 @@ export function SiteFooter() {
       {festaAtivo() && (
         <p className="natal-brilho border-t border-border/60 px-4 py-4 text-center font-serif text-base italic text-primary-deep">
           {reveillonAtivo()
-            ? `Feliz ${new Date().getFullYear() + 1}! Que o novo ano chegue com leveza e cuidado.`
+            ? `Feliz ${anoNovo()}! Que o novo ano chegue com leveza e cuidado.`
             : "Boas festas! Que o seu Natal seja de pausa e cuidado."}
         </p>
       )}

@@ -9,7 +9,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { festaAtivo, reveillonAtivo, temaEpoca } from "../lib/natal";
+import { anoNovo, festaAtivo, reveillonAtivo, temaEpoca } from "../lib/natal";
 import { NatalDecor } from "../components/NatalDecor";
 import { DescontoCard } from "../components/DescontoCard";
 
@@ -136,7 +136,7 @@ function FaixaReveillon() {
   if (!reveillonAtivo()) return null;
   return (
     <div className="natal-faixa px-4 py-2 text-center text-sm font-medium tracking-wide">
-      ✦ Feliz {new Date().getFullYear() + 1}! Que o novo ano chegue com leveza ✦
+      ✦ Feliz {anoNovo()}! Que o novo ano chegue com leveza ✦
     </div>
   );
 }

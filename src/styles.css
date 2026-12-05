@@ -281,3 +281,6 @@
 }
 .desconto-pop { animation: desconto-pop 0.35s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .desconto-pop { animation: none; } }
+
+/* Natal: um pouco mais de espaço no topo para a toca da logo */
+.natal .site-header > div { padding-top: 1.35rem; }
