@@ -235,13 +235,13 @@ function Flower() {
 function AnoNovoHero() {
   return (
     <>
-      <section className="relative hidden w-full overflow-hidden xl:block" style={{ height: "calc(100svh - 148px)", minHeight: "520px" }}>
+      <section className="relative hidden w-full xl:block" style={{ aspectRatio: "2592 / 960" }}>
         <img
           src={heroAnoNovo}
           alt="Feliz Ano Novo — cenário verde e dourado com presente, toalha com laço verde, pedras quentes, flor, lavanda e fogos"
-          width={2288}
-          height={1088}
-          className="absolute inset-0 h-full w-full object-cover object-[50%_82%]"
+          width={2592}
+          height={960}
+          className="absolute inset-0 h-full w-full"
         />
         <h1 className="sr-only">Feliz Ano Novo — O poder do toque que transforma</h1>
         <p className="sr-only">
@@ -253,13 +253,13 @@ function AnoNovoHero() {
           rel="noopener noreferrer"
           aria-label="Agendar sua sessão pelo WhatsApp"
           className="absolute rounded-full transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          style={{ left: "6.5%", top: "92%", width: "7.2%", height: "6%" }}
+          style={{ left: "13.7%", top: "84%", width: "9.8%", height: "5.5%" }}
         />
         <a
           href="/servicos"
           aria-label="Ver tratamentos"
           className="absolute rounded-full transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          style={{ left: "14.2%", top: "92%", width: "6.3%", height: "6%" }}
+          style={{ left: "24.5%", top: "84%", width: "7%", height: "5.5%" }}
         />
       </section>
 
