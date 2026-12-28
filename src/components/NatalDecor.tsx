@@ -71,9 +71,9 @@ export function NatalDecor() {
             aria-hidden="true"
             width={2288}
             height={1088}
-            className="absolute inset-0 h-full w-full object-cover object-[78%_center] opacity-90"
+            className="absolute inset-0 h-full w-full object-cover object-[92%_center] opacity-90"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[oklch(0.2_0.06_142)] via-[oklch(0.2_0.06_142/0.82)] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[oklch(0.2_0.06_142)] via-[oklch(0.2_0.06_142)] to-transparent" style={{ backgroundImage: "linear-gradient(to right, oklch(0.2 0.06 142) 0 52%, oklch(0.2 0.06 142 / 0.55) 68%, transparent 88%)" }} />
           <div className="relative mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-[oklch(0.86_0.13_84)]">
               ✦ Boas festas ✦
@@ -88,9 +88,11 @@ export function NatalDecor() {
           <div aria-hidden="true" className="natal-pisca absolute inset-x-0 bottom-0 h-11 bg-repeat-x" style={{ backgroundImage: guirlanda(), backgroundSize: "360px 44px" }} />
         </section>
       )}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="natal-pisca absolute inset-x-0 top-0 h-11 bg-repeat-x" style={{ backgroundImage: guirlanda(), backgroundSize: "360px 44px" }} />
-      </div>
+      {!reveillonAtivo() && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div className="natal-pisca absolute inset-x-0 top-0 h-11 bg-repeat-x" style={{ backgroundImage: guirlanda(), backgroundSize: "360px 44px" }} />
+        </div>
+      )}
       <Neve />
     </>
   );
