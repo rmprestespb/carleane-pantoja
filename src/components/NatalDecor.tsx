@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { anoNovo, festaAtivo, reveillonAtivo } from "../lib/natal";
-import heroAnoNovo from "../assets/hero-ano-novo.webp";
 
 /** Fio de luzes (Natal) ou de estrelas (Réveillon) que se repete na horizontal (SVG embutido). */
 export function guirlanda() {
@@ -65,27 +64,15 @@ export function NatalDecor() {
     <>
       {reveillonAtivo() && (
         <section className="relative overflow-hidden bg-[oklch(0.22_0.06_142)]">
-          <img
-            src={heroAnoNovo}
-            alt=""
-            aria-hidden="true"
-            width={2288}
-            height={1088}
-            className="absolute inset-0 h-full w-full object-cover object-[92%_center] opacity-90"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[oklch(0.2_0.06_142)] via-[oklch(0.2_0.06_142)] to-transparent" style={{ backgroundImage: "linear-gradient(to right, oklch(0.2 0.06 142) 0 52%, oklch(0.2 0.06 142 / 0.55) 68%, transparent 88%)" }} />
-          <div className="relative mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-[oklch(0.86_0.13_84)]">
-              ✦ Boas festas ✦
-            </p>
-            <p className="mt-2 font-serif text-4xl leading-tight text-[oklch(0.98_0.02_90)] md:text-5xl">
+          <div aria-hidden="true" className="natal-pisca absolute inset-x-0 top-0 h-8 bg-repeat-x opacity-80" style={{ backgroundImage: guirlanda(), backgroundSize: "280px 34px" }} />
+          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-4 pt-9 text-center md:px-6">
+            <p className="font-serif text-2xl leading-tight text-[oklch(0.98_0.02_90)] md:text-3xl">
               Feliz <span className="italic text-[oklch(0.86_0.13_84)]">Ano Novo</span>
             </p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-[oklch(0.94_0.025_90)] md:text-base">
-              Que {anoNovo()} chegue com leveza, saúde e bem-estar.
+            <p className="text-sm text-[oklch(0.92_0.025_90)]">
+              ✦ Que {anoNovo()} chegue com leveza, saúde e bem-estar ✦
             </p>
           </div>
-          <div aria-hidden="true" className="natal-pisca absolute inset-x-0 bottom-0 h-11 bg-repeat-x" style={{ backgroundImage: guirlanda(), backgroundSize: "360px 44px" }} />
         </section>
       )}
       {!reveillonAtivo() && (
