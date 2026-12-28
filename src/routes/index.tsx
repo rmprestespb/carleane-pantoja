@@ -11,7 +11,8 @@ import decoBottom from "../assets/hero-deco-bottom.webp";
 import heroNatal from "../assets/hero-natal.webp";
 import heroNatalDireita from "../assets/hero-natal-direita.webp";
 import heroNatalLogo from "../assets/hero-natal-logo.webp";
-import { festaAtivo, natalAtivo } from "../lib/natal";
+import heroAnoNovo from "../assets/hero-ano-novo.webp";
+import { festaAtivo, natalAtivo, reveillonAtivo } from "../lib/natal";
 import { guirlanda } from "../components/NatalDecor";
 import natalPinho from "../assets/natal-pinho.webp";
 import { WHATSAPP_URL } from "../lib/site";
@@ -69,9 +70,10 @@ function Index() {
   return (
     <>
       {natalAtivo() && <NatalHero />}
+      {reveillonAtivo() && <AnoNovoHero />}
 
       {/* Hero */}
-      {!natalAtivo() && (
+      {!natalAtivo() && !reveillonAtivo() && (
       <section className="relative -mt-[73px] overflow-hidden pt-[73px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img src={heroBg} alt="" className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
@@ -223,6 +225,79 @@ function Flower() {
       <circle cx="5" cy="12" r="2.4" />
       <circle cx="19" cy="12" r="2.4" />
     </svg>
+  );
+}
+
+/**
+ * Hero de Ano Novo (Réveillon). Em telas largas é a arte aprovada, com links por cima
+ * dos botões. Em telas menores, o texto é real (legível) e a arte entra abaixo.
+ */
+function AnoNovoHero() {
+  return (
+    <>
+      <section className="relative hidden w-full xl:block" style={{ aspectRatio: "2288 / 1088" }}>
+        <img
+          src={heroAnoNovo}
+          alt="Feliz Ano Novo — cenário verde e dourado com presente, toalha com laço verde, pedras quentes, flor, lavanda e fogos"
+          width={2288}
+          height={1088}
+          className="absolute inset-0 h-full w-full"
+        />
+        <h1 className="sr-only">Feliz Ano Novo — O poder do toque que transforma</h1>
+        <p className="sr-only">
+          Mais que uma massagem, um cuidado completo para o seu corpo e sua mente. Sessões acolhedoras em Boa Vista — RR.
+        </p>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agendar sua sessão pelo WhatsApp"
+          className="absolute rounded-full transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          style={{ left: "6.5%", top: "91%", width: "7.2%", height: "5.5%" }}
+        />
+        <a
+          href="/servicos"
+          aria-label="Ver tratamentos"
+          className="absolute rounded-full transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          style={{ left: "14.2%", top: "91%", width: "6.3%", height: "5.5%" }}
+        />
+      </section>
+
+      <section className="natal-escuro relative overflow-hidden bg-[oklch(0.2_0.055_142)] xl:hidden">
+        <div className="mx-auto grid max-w-3xl gap-6 px-4 pb-0 pt-8 text-center md:px-6">
+          <div>
+            <span className="inline-flex items-center rounded-full border border-primary/50 bg-accent px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-primary-deep">
+              Massoterapia humanizada
+            </span>
+            <h1 className="mt-5 font-serif text-5xl leading-[1.05] text-foreground md:text-6xl">
+              Feliz <span className="italic text-primary">Ano Novo</span>
+            </h1>
+            <p className="mt-3 font-serif text-2xl text-foreground">
+              O poder do toque que <span className="italic text-primary">transforma</span>.
+            </p>
+            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-foreground/90">
+              Mais que uma massagem, um cuidado completo para o seu corpo e sua mente. Sessões acolhedoras em Boa Vista — RR.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <WhatsAppButton size="lg">Agendar sua sessão</WhatsAppButton>
+              <a
+                href="/servicos"
+                className="inline-flex items-center justify-center rounded-full border border-primary/60 px-6 py-3.5 text-base font-medium text-foreground transition-all hover:bg-primary/10"
+              >
+                Ver tratamentos
+              </a>
+            </div>
+          </div>
+          <img
+            src={heroAnoNovo}
+            alt="Cenário de Ano Novo verde e dourado com presente, toalha com laço verde, pedras quentes e fogos"
+            width={2288}
+            height={1088}
+            className="mx-auto mt-2 w-full max-w-xl rounded-t-3xl object-cover [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
+          />
+        </div>
+      </section>
+    </>
   );
 }
 
