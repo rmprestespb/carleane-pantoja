@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Sparkles, HeartPulse, Activity, Leaf } from "lucide-react";
-import spaSet from "../assets/hero-spa-blob.webp";
+import spaSet from "../assets/hero-spa-orquidea.webp";
 import heroBg from "../assets/hero-bg-texture.webp";
 import logoCarleane from "../assets/logo-carleane.webp";
 import stonesImg from "../assets/banner-stones.jpg";
@@ -115,13 +115,17 @@ function Index() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative mx-auto w-full max-w-[460px] lg:ml-auto lg:-mr-[1vw]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 -rotate-3 rounded-[3rem] bg-primary/25 lg:-inset-6"
+            />
             <img
               src={spaSet}
-              alt="Pedras quentes de basalto, velas acesas, óleo e lavanda sobre toalha rosada"
-              width={1243}
-              height={1045}
-              className="relative mx-auto w-full max-w-[640px] lg:-mr-[8vw] lg:-my-8 lg:ml-auto lg:w-[122%] lg:max-w-none"
+              alt="Orquídeas brancas, toalhas, pedras basálticas empilhadas e velas acesas sobre esteira de bambu"
+              width={626}
+              height={626}
+              className="relative aspect-square w-full rounded-[2.5rem] object-cover object-center shadow-[var(--shadow-soft)]"
             />
           </div>
         </div>
